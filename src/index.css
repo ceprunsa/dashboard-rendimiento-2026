@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Main colors */
+  --background: 0 0% 100%; /* White */
+  --foreground: 220 42% 18%; /* #1c213f - Navy Blue */
+  --primary: 220 42% 18%; /* #1c213f - Navy Blue */
+  --secondary: 0 0% 62%; /* #9e9e9e - Medium Gray */
+  --accent: 345 73% 31%; /* #641023 - Dark Red */
+
+  /* Semantic colors */
+  --error: 345 73% 31%; /* #641023 - Dark Red */
+  --border: 0 0% 89%; /* Light gray for borders */
+  --muted: 0 0% 96%; /* Very light gray for backgrounds */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 220 42% 11%; /* Darker navy */
+    --foreground: 0 0% 98%; /* White text */
+    --primary: 220 42% 18%; /* #1c213f - Navy Blue */
+    --secondary: 0 0% 62%; /* #9e9e9e - Medium Gray */
+    --accent: 345 73% 41%; /* Lighter red for dark mode */
+    --error: 345 73% 41%;
+    --border: 220 20% 25%;
+    --muted: 220 30% 15%;
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-slate-950;
+  }
+}
